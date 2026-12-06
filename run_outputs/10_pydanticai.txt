@@ -1,0 +1,6 @@
+=== VALIDATION FEEDBACK SENT BACK TO THE MODEL ===
+none: the first answer was valid
+
+=== RESULT ===
+No valid report after 3 retries: Exceeded maximum output retries (3)
+[exit code 0] 

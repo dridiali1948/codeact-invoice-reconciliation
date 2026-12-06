@@ -1,0 +1,29 @@
+test_correct_reports_pass_for_every_invoice (test_ground_truth.GroundTruthTests.test_correct_reports_pass_for_every_invoice) ... ok
+test_each_error_has_the_right_reason (test_ground_truth.GroundTruthTests.test_each_error_has_the_right_reason) ... ok
+test_exactly_the_four_planted_errors_are_found (test_ground_truth.GroundTruthTests.test_exactly_the_four_planted_errors_are_found) ... ok
+test_ok_invoice_cannot_be_flagged (test_ground_truth.GroundTruthTests.test_ok_invoice_cannot_be_flagged) ... ok
+test_tools_read_the_data (test_ground_truth.GroundTruthTests.test_tools_read_the_data) ... ok
+test_wrong_approved_amount_is_caught_with_the_right_value (test_ground_truth.GroundTruthTests.test_wrong_approved_amount_is_caught_with_the_right_value) ... ok
+test_wrong_status_is_caught (test_ground_truth.GroundTruthTests.test_wrong_status_is_caught) ... ok
+test_loops_and_variables_compose_in_one_snippet (test_sandbox.AllowedCodeTests.test_loops_and_variables_compose_in_one_snippet) ... ok
+test_whitelisted_import_runs (test_sandbox.AllowedCodeTests.test_whitelisted_import_runs) ... ok
+test_every_attack_is_rejected_before_running (test_sandbox.BlockedCodeTests.test_every_attack_is_rejected_before_running) ... ok
+test_anomaly_is_held_and_not_sent (test_settlement.SettlementTests.test_anomaly_is_held_and_not_sent) ... ok
+test_missing_url_is_reported (test_settlement.SettlementTests.test_missing_url_is_reported) ... ok
+test_no_verified_report_is_blocked (test_settlement.SettlementTests.test_no_verified_report_is_blocked) ... ok
+test_unreachable_webhook_is_an_error_not_a_crash (test_settlement.SettlementTests.test_unreachable_webhook_is_an_error_not_a_crash) ... ok
+test_verified_ok_invoice_is_sent (test_settlement.SettlementTests.test_verified_ok_invoice_is_sent) ... ok
+test_items_must_equal_computed_total (test_validators.InvoiceReportTests.test_items_must_equal_computed_total) ... ok
+test_mismatch_cannot_be_ok (test_validators.InvoiceReportTests.test_mismatch_cannot_be_ok) ... ok
+test_mismatch_with_anomaly_status_passes (test_validators.InvoiceReportTests.test_mismatch_with_anomaly_status_passes) ... ok
+test_missing_field_is_rejected (test_validators.InvoiceReportTests.test_missing_field_is_rejected) ... ok
+test_nested_line_items_are_typed (test_validators.InvoiceReportTests.test_nested_line_items_are_typed) ... ok
+test_one_cent_tolerance (test_validators.InvoiceReportTests.test_one_cent_tolerance) ... ok
+test_valid_report_passes (test_validators.InvoiceReportTests.test_valid_report_passes) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 2.562s
+
+OK
+ 
+[exit code 0] 

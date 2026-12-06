@@ -1,0 +1,30 @@
+
+=== ATTEMPTS ===
+{'attempt': 1, 'ok': True}
+
+=== REPORT ===
+{
+  "invoice_id": "INV-001",
+  "currency": "TND",
+  "lines": [
+    {
+      "line_item": "USB cable pack",
+      "qty": 8.0,
+      "unit_price": 32.21
+    },
+    {
+      "line_item": "Laptop stand",
+      "qty": 4.0,
+      "unit_price": 136.96
+    }
+  ],
+  "declared_total": 805.52,
+  "computed_total": 805.52,
+  "approved_amount_tnd": 821.63,
+  "status": "OK",
+  "anomalies": []
+}
+
+=== SETTLEMENT ===
+{'status': 'not_configured', 'detail': 'Verified and OK. Set N8N_WEBHOOK_URL in .env to send it to n8n.'}
+[exit code 0] 

@@ -1,0 +1,24 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+test_failed_run_shows_no_report (reconciliation.tests.WorkbenchPageTests.test_failed_run_shows_no_report) ... ok
+test_page_lists_the_invoices (reconciliation.tests.WorkbenchPageTests.test_page_lists_the_invoices) ... ok
+test_run_shows_the_verified_report (reconciliation.tests.WorkbenchPageTests.test_run_shows_the_verified_report) ... ok
+test_self_correction_attempts_are_listed (reconciliation.tests.WorkbenchPageTests.test_self_correction_attempts_are_listed) ... ok
+test_unknown_invoice_is_rejected_before_the_agent (reconciliation.tests.WorkbenchPageTests.test_unknown_invoice_is_rejected_before_the_agent) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.067s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 5 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: reconciliation
+  Apply all migrations: (none)
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  No migrations to apply.
+System check identified no issues (0 silenced).
+ 
+[exit code 0] 

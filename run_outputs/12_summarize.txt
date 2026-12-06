@@ -1,0 +1,30 @@
+=== SUMMARY BY STYLE ===
+         accuracy  avg_steps  avg_latency_s
+style                                      
+codeact      0.64       1.84          48.67
+json         0.28       5.92          66.46
+
+=== BY LEVEL ===
+                accuracy  steps  latency_s
+level  style                              
+easy   codeact       1.0    1.0      12.64
+       json          0.8    2.0      10.09
+hard   codeact       0.4    2.7      95.69
+       json          0.0    9.5      78.41
+medium codeact       0.7    1.4      19.66
+       json          0.3    4.3      82.70
+
+=== FIRST ROWS OF benchmark_results.csv ===
+task level   style  correct  steps  latency_s
+  E1  easy codeact        1      1      35.62
+  E1  easy    json        1      2      19.39
+  E2  easy codeact        1      1       9.15
+  E2  easy    json        0      2       8.63
+  E3  easy codeact        1      1       5.04
+  E3  easy    json        1      2       7.09
+  E4  easy codeact        1      1       5.00
+  E4  easy    json        1      2       8.47
+
+Chart saved to benchmark/benchmark_chart.png
+ 
+[exit code 0] 

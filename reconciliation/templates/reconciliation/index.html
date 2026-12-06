@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Reconciliation Workbench</title>
+<style>
+  :root { --dark: #134f5c; --mid: #45818e; --light: #eef6f7; --line: #c5dde1; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f5f9fa; color: #1d2b2f; }
+  main { max-width: 1100px; margin: 0 auto; padding: 32px 24px 60px; }
+  h1 { color: var(--dark); margin: 0 0 4px; font-size: 30px; }
+  h2 { color: var(--dark); font-size: 22px; margin: 32px 0 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+  h3 { color: var(--dark); font-size: 16px; margin: 22px 0 8px; }
+  .caption { color: var(--mid); font-size: 14px; margin: 0 0 6px; }
+  .intro { margin: 0 0 22px; }
+  form.run { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  label { display: block; font-size: 13px; color: var(--mid); margin-bottom: 4px; }
+  select, input[type=text] { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  select { min-width: 220px; }
+  .field-grow { flex: 1; min-width: 260px; }
+  .field-grow input { width: 100%; }
+  button { font: inherit; font-weight: 600; background: var(--dark); color: #fff; border: 0; border-radius: 6px; padding: 9px 22px; cursor: pointer; }
+  button[disabled] { background: var(--mid); cursor: wait; }
+  details.demo summary { cursor: pointer; color: var(--mid); font-size: 13px; }
+  .banner { padding: 12px 16px; border-radius: 8px; font-weight: 600; margin: 8px 0 18px; }
+  .ok { background: #e3f4e8; color: #1d6b38; }
+  .anomaly { background: #fff4d6; color: #7a5600; }
+  .fail { background: #fde4e4; color: #8a1f1f; }
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .metric { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .metric .k { font-size: 13px; color: var(--mid); }
+  .metric .v { font-size: 22px; font-weight: 700; color: var(--dark); margin-top: 2px; }
+  .metric .tag { display: inline-block; margin-top: 4px; font-size: 12px; background: #fde4e4; color: #8a1f1f; border-radius: 10px; padding: 1px 8px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  th { background: var(--dark); color: #fff; text-align: left; font-weight: 600; font-size: 13px; padding: 8px 10px; }
+  td { border-top: 1px solid var(--line); padding: 8px 10px; font-size: 14px; vertical-align: top; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .passed { color: #1d6b38; font-weight: 600; }
+  .rejected { color: #8a1f1f; font-weight: 600; }
+  details.box { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-top: 12px; }
+  details.box summary { cursor: pointer; font-weight: 600; color: var(--dark); }
+  pre { background: #0f3d47; color: #e9f4f5; padding: 12px 14px; border-radius: 6px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+  .step { font-size: 12px; color: var(--mid); margin-top: 10px; }
+  .settle { background: #fff; border: 1px solid var(--line); border-left: 6px solid var(--mid); border-radius: 8px; padding: 10px 14px; font-size: 14px; }
+  .settle-sent { border-left-color: #1d6b38; }
+  .settle-held, .settle-blocked, .settle-error { border-left-color: #b3261e; }
+  .error { color: #8a1f1f; font-weight: 600; margin-top: 12px; }
+  @media (max-width: 760px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Invoice Reconciliation Workbench</h1>
+  <p class="caption">CodeAct agent + Pydantic validation &nbsp;|&nbsp; Model: {{ model_id }}</p>
+  <p class="intro">The agent writes Python in a sandbox to reconcile an invoice. Its answer is checked against the real data, and sent back for correction if it fails.</p>
+
+  <form class="run" method="post" id="run-form">
+    {% csrf_token %}
+    <div>
+      <label for="invoice_id">Invoice</label>
+      <select name="invoice_id" id="invoice_id">
+        {% for iid in ids %}<option value="{{ iid }}"{% if iid == selected %} selected{% endif %}>{{ iid }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field-grow">
+      <details class="demo"{% if extra %} open{% endif %}>
+        <summary>Demo option: force a failed first attempt</summary>
+        <label for="extra">Extra instruction (leave empty for a normal run)</label>
+        <input type="text" name="extra" id="extra" value="{{ extra }}"
+               placeholder="Formatting rule: in your first answer set computed_total to 0.">
+      </details>
+    </div>
+    <button type="submit" id="run-btn">Run agent</button>
+  </form>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+  {% if ran %}
+    <h2>Result for {{ selected }}</h2>
+
+    {% if report %}
+      {% if report.status == "ANOMALY" %}
+        <div class="banner anomaly">ANOMALY: this invoice does not pass reconciliation</div>
+      {% else %}
+        <div class="banner ok">OK: this invoice passes reconciliation</div>
+      {% endif %}
+
+      <div class="metrics">
+        <div class="metric"><div class="k">Declared total</div><div class="v">{{ report.declared }}</div></div>
+        <div class="metric"><div class="k">Sum of lines</div><div class="v">{{ report.computed }}</div></div>
+        <div class="metric"><div class="k">Difference</div><div class="v">{{ report.difference }}</div>{% if report.mismatch %}<span class="tag">mismatch</span>{% endif %}</div>
+        <div class="metric"><div class="k">Approved amount</div><div class="v">{{ report.approved }}</div></div>
+      </div>
+
+      <h3>Anomalies</h3>
+      {% if report.anomalies %}
+        <ul>{% for a in report.anomalies %}<li>{{ a }}</li>{% endfor %}</ul>
+      {% else %}<p>None</p>{% endif %}
+
+      <h3>Line items</h3>
+      <table>
+        <tr><th>Item</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr>
+        {% for l in report.lines %}
+          <tr><td>{{ l.item }}</td><td class="num">{{ l.qty }}</td><td class="num">{{ l.unit_price }}</td><td class="num">{{ l.total }}</td></tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      <div class="banner fail">Validation failed after all attempts: no trustworthy report was produced.</div>
+    {% endif %}
+
+    <h3>Settlement (n8n)</h3>
+    <div class="settle settle-{{ settlement.status }}"><b>{{ settlement.status|upper }}</b> &middot; {{ settlement.detail }}</div>
+
+    <h3>Validation attempts</h3>
+    <table>
+      <tr><th>Attempt</th><th>Result</th><th>Validator message</th></tr>
+      {% for a in attempts %}
+        <tr><td>{{ a.number }}</td>
+            <td class="{% if a.ok %}passed{% else %}rejected{% endif %}">{% if a.ok %}Passed{% else %}Rejected{% endif %}</td>
+            <td>{{ a.message }}</td></tr>
+      {% endfor %}
+    </table>
+
+    <details class="box">
+      <summary>Generated code (what the agent wrote)</summary>
+      {% for code in code_steps %}
+        <div class="step">Code step {{ forloop.counter }}</div>
+        <pre>{{ code }}</pre>
+      {% empty %}
+        <p>No code recorded for this run.</p>
+      {% endfor %}
+    </details>
+
+    {% if report %}
+      <details class="box">
+        <summary>Raw JSON report</summary>
+        <pre>{{ report.raw_json }}</pre>
+      </details>
+    {% endif %}
+  {% endif %}
+</main>
+<script>
+  // A run can take a minute or more: show it is working and prevent double submits.
+  document.getElementById("run-form").addEventListener("submit", function () {
+    var btn = document.getElementById("run-btn");
+    btn.disabled = true;
+    btn.textContent = "Agent is writing and running code...";
+  });
+</script>
+</body>
+</html>

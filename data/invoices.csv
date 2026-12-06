@@ -1,0 +1,73 @@
+invoice_id,supplier,currency,line_item,qty,unit_price,declared_total
+INV-001,Nord Packaging,TND,USB cable pack,8,32.21,805.52
+INV-001,Nord Packaging,TND,Laptop stand,4,136.96,805.52
+INV-002,Carthage Industrie,TND,Paper A4 box,17,122.39,6382.69
+INV-002,Carthage Industrie,TND,Desk lamp,18,43.77,6382.69
+INV-002,Carthage Industrie,TND,Printer toner,18,86.81,6382.69
+INV-002,Carthage Industrie,TND,Cleaning kit,15,119.91,6382.69
+INV-002,Carthage Industrie,TND,Safety gloves,1,152.97,6382.69
+INV-003,MedTech Supplies,USD,Shipping crate,4,23.09,2687.84
+INV-003,MedTech Supplies,USD,USB cable pack,4,75.0,2687.84
+INV-003,MedTech Supplies,USD,Office chair,12,122.73,2687.84
+INV-003,MedTech Supplies,USD,Printer toner,2,147.3,2687.84
+INV-003,MedTech Supplies,USD,Cleaning kit,18,29.34,2687.84
+INV-004,Sahara Office,TND,Desk lamp,3,13.94,2119.67
+INV-004,Sahara Office,TND,Shipping crate,8,155.75,2119.67
+INV-004,Sahara Office,TND,Laptop stand,3,171.79,2119.67
+INV-004,Sahara Office,TND,Label roll,4,79.12,2119.67
+INV-005,Sahara Office,USD,Office chair,9,141.85,2597.83
+INV-005,Sahara Office,USD,Shipping crate,3,123.78,2597.83
+INV-005,Sahara Office,USD,Label roll,6,109.16,2597.83
+INV-005,Sahara Office,USD,Printer toner,8,36.86,2597.83
+INV-006,Sahara Office,EUR,Shipping crate,2,161.98,2349.11
+INV-006,Sahara Office,EUR,Paper A4 box,13,57.21,2349.11
+INV-006,Sahara Office,EUR,Laptop stand,7,183.06,2349.11
+INV-007,Carthage Industrie,USD,Laptop stand,15,32.86,4427.41
+INV-007,Carthage Industrie,USD,Cleaning kit,5,53.09,4427.41
+INV-007,Carthage Industrie,USD,Safety gloves,18,110.1,4427.41
+INV-007,Carthage Industrie,USD,Shipping crate,19,88.54,4427.41
+INV-008,Carthage Industrie,EUR,Laptop stand,2,172.92,3713.25
+INV-008,Carthage Industrie,EUR,Office chair,5,127.35,3713.25
+INV-008,Carthage Industrie,EUR,Cleaning kit,14,121.3,3713.25
+INV-008,Carthage Industrie,EUR,Paper A4 box,13,79.42,3713.25
+INV-009,Sahara Office,USD,Label roll,18,151.42,3712.56
+INV-009,Sahara Office,USD,Paper A4 box,11,26.75,3712.56
+INV-009,Sahara Office,USD,Printer toner,14,35.84,3712.56
+INV-009,Sahara Office,USD,Shipping crate,1,190.99,3712.56
+INV-010,Nord Packaging,EUR,Label roll,17,123.75,3154.38
+INV-010,Nord Packaging,EUR,Printer toner,5,77.91,3154.38
+INV-010,Nord Packaging,EUR,USB cable pack,6,110.18,3154.38
+INV-011,Carthage Industrie,TND,Cleaning kit,10,51.69,4617.6
+INV-011,Carthage Industrie,TND,Paper A4 box,8,176.21,4617.6
+INV-011,Carthage Industrie,TND,Printer toner,3,21.7,4617.6
+INV-011,Carthage Industrie,TND,Office chair,16,164.12,4617.6
+INV-012,Carthage Industrie,TND,Cleaning kit,9,107.9,4024.28
+INV-012,Carthage Industrie,TND,Label roll,20,87.51,4024.28
+INV-012,Carthage Industrie,TND,Office chair,7,186.14,4024.28
+INV-012,Carthage Industrie,TND,Cleaning kit,9,107.9,4024.28
+INV-013,Nord Packaging,USD,USB cable pack,15,180.42,3275.22
+INV-013,Nord Packaging,USD,Safety gloves,15,28.6,3275.22
+INV-013,Nord Packaging,USD,Shipping crate,8,17.49,3275.22
+INV-014,Tunisie Fournitures,USD,Desk lamp,3,143.03,873.63
+INV-014,Tunisie Fournitures,USD,Laptop stand,2,49.64,873.63
+INV-014,Tunisie Fournitures,USD,Paper A4 box,2,172.63,873.63
+INV-015,Tunisie Fournitures,USD,USB cable pack,18,30.8,4048.24
+INV-015,Tunisie Fournitures,USD,Cleaning kit,19,117.36,4048.24
+INV-015,Tunisie Fournitures,USD,Laptop stand,8,158.0,4048.24
+INV-016,Sahara Office,TND,Printer toner,12,87.6,3652.95
+INV-016,Sahara Office,TND,Safety gloves,15,173.45,3652.95
+INV-017,Tunisie Fournitures,USD,Paper A4 box,11,161.12,1986.28
+INV-017,Tunisie Fournitures,USD,Safety gloves,4,53.49,1986.28
+INV-018,MedTech Supplies,EUR,Office chair,8,175.52,5693.47
+INV-018,MedTech Supplies,EUR,Safety gloves,3,91.41,5693.47
+INV-018,MedTech Supplies,EUR,Desk lamp,18,24.09,5693.47
+INV-018,MedTech Supplies,EUR,Cleaning kit,18,168.03,5693.47
+INV-018,MedTech Supplies,EUR,Laptop stand,3,185.64,5693.47
+INV-019,MedTech Supplies,TND,Cleaning kit,2,37.1,5264.75
+INV-019,MedTech Supplies,TND,Desk lamp,1,197.14,5264.75
+INV-019,MedTech Supplies,TND,Laptop stand,9,185.67,5264.75
+INV-019,MedTech Supplies,TND,Safety gloves,15,60.62,5264.75
+INV-019,MedTech Supplies,TND,Label roll,18,134.06,5264.75
+INV-020,Sahara Office,TND,USB cable pack,19,148.47,3152.21
+INV-020,Sahara Office,TND,Laptop stand,2,150.86,3152.21
+INV-020,Sahara Office,TND,Paper A4 box,2,14.78,3152.21

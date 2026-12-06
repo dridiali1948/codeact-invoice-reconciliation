@@ -1,0 +1,10 @@
+# Core stack required by the project brief: pip install smolagents pydantic-ai django
+smolagents[litellm]>=1.21
+pydantic>=2.7
+pydantic-ai
+django>=5.0
+# Supporting libraries
+litellm
+pandas
+python-dotenv
+matplotlib

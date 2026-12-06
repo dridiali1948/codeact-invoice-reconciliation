@@ -1,0 +1,42 @@
+
+=== ATTEMPTS ===
+{'attempt': 1, 'ok': True}
+
+=== REPORT ===
+{
+  "invoice_id": "INV-007",
+  "currency": "USD",
+  "lines": [
+    {
+      "line_item": "Laptop stand",
+      "qty": 15.0,
+      "unit_price": 32.86
+    },
+    {
+      "line_item": "Cleaning kit",
+      "qty": 5.0,
+      "unit_price": 53.09
+    },
+    {
+      "line_item": "Safety gloves",
+      "qty": 18.0,
+      "unit_price": 110.1
+    },
+    {
+      "line_item": "Shipping crate",
+      "qty": 19.0,
+      "unit_price": 88.54
+    }
+  ],
+  "declared_total": 4427.41,
+  "computed_total": 4422.41,
+  "approved_amount_tnd": 13983.666,
+  "status": "ANOMALY",
+  "anomalies": [
+    "Computed total differs from declared total."
+  ]
+}
+
+=== SETTLEMENT ===
+{'status': 'held', 'detail': 'Anomaly found: payment held for manual review.'}
+[exit code 0] 
